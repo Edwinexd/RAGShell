@@ -118,13 +118,11 @@ class CLIView:
 
     def show_rag_interaction(self) -> str:
         """Shows the RAG interaction and returns the question."""
-        self._clear_screen()
         if self.FIRST:
-            # Show title
+            self._clear_screen()
             title = Text("Experiment Questions", style="bold cyan", justify="center")
             self.console.print(Panel(title, box=ROUNDED, border_style="cyan"))
-            
-            # Show instructions
+
             instructions = "Ask your question (or 'back' for main menu, 'help' for tips)"
             self.console.print(Panel(instructions, title="[bold]Ask a Question[/bold]", border_style="blue"))
             self.FIRST = False
